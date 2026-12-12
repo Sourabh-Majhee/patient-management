@@ -9,5 +9,5 @@ import java.util.UUID;
 // @Repository tell spring that this interface is a jpa repository
 @Repository
 public interface PatientRepository extends JpaRepository<Patient, UUID> {
-
+    boolean existsByEmail(String email);
 }

@@ -64,9 +64,21 @@ public class PatientService {
     }
 
     public PatientResponseDTO createPatient(PatientRequestDTO patientRequestDTO){
+
+        // if email already exits this error is going to appear
+        if(patientRepository.existsByEmail(patientRequestDTO.getEmail())){
+            throw new EmailAreadyExistsException("A patient with this email already exits" +
+                    patientRequestDTO.getEmail());
+        }
+
+
         Patient newPatient = patientRepository.save(
                 PatientMapper.toModel(patientRequestDTO)
         );
         return PatientMapper.toDTO(newPatient);
     }
+
+
+
+
 }
