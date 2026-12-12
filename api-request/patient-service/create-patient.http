@@ -1,0 +1,12 @@
+### POST request to create patients entity
+POST http://localhost:4000/patients
+Content-Type: application/json
+
+{
+  "name": "Sourabh Majhee",
+  "email" : "learning@sm.com",
+  "address": "29 dholpur",
+  "dateOfBirth": "2000-01-01",
+  "registeredDate": "2026-12-12"
+}
+###
